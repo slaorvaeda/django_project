@@ -1,0 +1,14 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 500px;">
+  <div class="card-body">
+    <h2 class="card-title mb-3">{% if form.instance.pk %}Edit Todo{% else %}Add Todo{% endif %}</h2>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success w-100">Save</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
